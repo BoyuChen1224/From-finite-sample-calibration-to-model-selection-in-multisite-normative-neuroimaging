@@ -1,0 +1,169 @@
+{
+  "id": "decision_validation_v1",
+  "seed": 20261217,
+  "modalities": [
+    "thickness",
+    "non_gsr_falff"
+  ],
+  "regions": [
+    360,
+    359
+  ],
+  "methods": [
+    "M0",
+    "M1_5",
+    "M2_5",
+    "M2_15",
+    "G",
+    "C"
+  ],
+  "repeats": 200,
+  "outer": 50,
+  "sizes": [
+    24,
+    27
+  ],
+  "n_adapt": 5,
+  "n_judge": 10,
+  "bootstrap": 10000,
+  "tie_priority": [
+    0,
+    1,
+    2
+  ],
+  "atol": 1e-12,
+  "rtol": 1e-10,
+  "permutation_slack": 1e-15,
+  "gate": [
+    0.7242779173708971,
+    0.4879601096031287,
+    1.5418933427750001,
+    8,
+    10
+  ],
+  "source_model": {
+    "ridge_alphas": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "age_spline_quantile_knots": 4,
+    "inner_group_folds": 5,
+    "nonpositive_scale_tolerance": 1e-12
+  },
+  "target_ordinals": [
+    1,
+    4,
+    5,
+    6,
+    9,
+    10,
+    15,
+    18
+  ],
+  "refit": {
+    "strategies": [
+      "M0",
+      "M1_5",
+      "M2_5",
+      "M2_15",
+      "G",
+      "C",
+      "M1_15",
+      "C_refit",
+      "G_refit"
+    ],
+    "refit_source_columns": [
+      0,
+      6,
+      3
+    ],
+    "contrasts": [
+      [
+        "C_refit",
+        "M2_15"
+      ],
+      [
+        "G_refit",
+        "M2_15"
+      ],
+      [
+        "C_refit",
+        "C"
+      ],
+      [
+        "G_refit",
+        "G"
+      ],
+      [
+        "G_refit",
+        "C_refit"
+      ],
+      [
+        "M1_15",
+        "M2_15"
+      ]
+    ],
+    "core": [
+      "equal",
+      "crps",
+      "C_refit-M2_15"
+    ],
+    "metrics": [
+      "crps",
+      "nlpd"
+    ],
+    "chunk": 24
+  },
+  "bridge": {
+    "gates": {
+      "fixed_original": {
+        "mean_abs_max": 0.1,
+        "sd_min": 0.8,
+        "sd_max": 1.2,
+        "coverage_min": 0.9,
+        "coverage_max": 0.98,
+        "violation_mean_denominator": 0.1,
+        "violation_sd_denominator": 0.2,
+        "violation_coverage_denominator": 0.04
+      },
+      "adaptive_methods": [
+        "adaptive_bonferroni",
+        "adaptive_joint_mc"
+      ],
+      "threshold_source_sha256_from_formal_csv": true
+    },
+    "locked_n10": {
+      "repeats": 200,
+      "repeat_block_size": 20,
+      "test_n": 10,
+      "adaptation_budgets": [
+        5,
+        10
+      ],
+      "old_seed_formula": "20260911 + 1009*site_number + repeat"
+    },
+    "m0_n_ladder": {
+      "repeats": 200,
+      "sample_sizes": [
+        10,
+        20,
+        30,
+        50
+      ],
+      "nested": true,
+      "stream_code": 4201,
+      "permutation_key": "m0_n_ladder|site={site}|repeat={repeat}"
+    },
+    "bootstrap": {
+      "site_cluster_replicates": 10000
+    },
+    "randomness": {
+      "base_seed": 20260911,
+      "stable_uint32": "first eight hexadecimal characters of SHA-256(content_key)",
+      "no_global_rng_state": true,
+      "task_order_invariant": true
+    }
+  }
+}

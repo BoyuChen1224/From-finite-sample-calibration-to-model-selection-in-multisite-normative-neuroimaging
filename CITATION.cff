@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite this analysis code and identify the commit used."
+title: "From finite-sample calibration to model selection in multisite normative neuroimaging"
+type: software
+authors:
+  - name: "Study authors"
+repository-code: "https://github.com/BoyuChen1224/From-finite-sample-calibration-to-model-selection-in-multisite-normative-neuroimaging"
